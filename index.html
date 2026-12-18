@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PWAサンプル</title>
+<meta name="theme-color" content="#111318">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="PWAサンプル">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAEDElEQVR4nO3dQW4TQRRF0TKCBUSZZICYsAE2wmrZCBtggtgFEwYttYKdZ3fsqv7vVd8zRlHX71s/Tgbk9PT80oC3fKh+APgiDkjEAYk4IBEHJOKARByQiAMScUAiDkjEAYk4IBEHJOKARByQiAMScUAiDkjEAYk4IBEHJOKARByQiAMScUAiDkjEAYk4IBEHJOKARByQiAMScUAiDkjEAYk4IBEHJOKARByQiAMScUAiDkjEAYk4IBEHJOKARByQiAMScUAiDkjEAYk4IBEHpI/VD1Dmz+9fG//l5y9fhz6JrdNx/nTo9hquO04r88fRq4lL01cybRzjmrg0ayUTxrFnFq/Nl8iEcWxxR0Dzvfub+FEWEnFAIg5IxAEp8gNp1c8jj0j8PJu3ORLLaJmPHRZH4ohXcQ+fFEfccC9lHSEmjqyxXhF0kIw4gga6RcpxAuJIGeW7RBzKPY6IId7H/2jWcfiP70HmB/SNw3xwvTgf0zcOlDP99XnH+/Tp5/deX+rM328/en0pz1+uO26Ovpu24ysc92U9v7k4xgETdnGMuEPdl8eIbWS4PLziGDegjq9z0Pep5teHVxywYhTH6HvT5caPWxsLq+VhFMcORr/aybjEYXVjlH3a8hmFSxy7ufsFH3DrWMSx813xf80my8Mijv29tw//nkaoj8PkllxRUobDWOrjqHLMZfAux42jbevjyA0Vx+GwPK+oLaN8OIfeHK369Zs7ehxN90E3lXGUr01/tSNic7T21pJgbTTiWL2ugTIWxAGpLA7DDxzLwnBbG4WDYnP8x62MWsQBiTggEQekmjgMP406qxoXmwMScUAiDkjEAYk4IBEHJOKARByQiAMScUAiDkjEAYk4IBEHJOKAVBOH5//mbKtqXGwOSMQBiTggEQeksjj4TLpR4aDYHJCIAxJxQKqMg48dN9WOiM0BiTggFcfBd5YryofD5oBEHJDq4yhfnp4cxlIfB2xZxOFwS6yYDMQiDnhyicPkrjjwGYVLHDBkFIfPjSlkNQSjOODGKw6re7M/t+N7xdH8BrQbw4PbxQEfjnEY3qHRPI/sGEdzHdYgtoc1jQMOfOOwvU99OR/TN47mPbguzA9oHUezH98j/I/mHkdLGOIdIg4VEEcLGeV2KcfJiKPlDPSmoIPExNGixqpkHSEpjpY23DNxDx8WRwsc8SLxsU9Pzy/Vz3CnlD8xmZjFIm9zrCKGHvGQSvDmWHmukOgsFsGbY2X4Ggwf6Q4zbI6VwwqZI4vFVHEsqhKZKYvFhHEs9kxkviwW08axGlfJrE2s5o9j1auS6ZtYHSiOM9tbOU4NZ44bB26a4fccGIQ4IBEHJOKARByQiAMScUAiDkjEAYk4IBEHJOKARByQ/gHhJuqIzlyYEAAAAABJRU5ErkJggg==">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0; padding: calc(env(safe-area-inset-top) + 24px) 20px calc(env(safe-area-inset-bottom) + 24px);
+    background: #111318; color: #f2f2f2;
+    font-family: -apple-system, "Hiragino Sans", sans-serif;
+  }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .sub { color: #9aa0aa; font-size: 13px; margin-bottom: 24px; }
+  .card { background: #1b1e26; border-radius: 16px; padding: 20px; margin-bottom: 16px; }
+  .card h2 { font-size: 14px; color: #9aa0aa; margin: 0 0 12px; font-weight: 600; }
+  .count { font-size: 56px; font-weight: 700; text-align: center; margin: 8px 0 16px; font-variant-numeric: tabular-nums; }
+  .row { display: flex; gap: 10px; }
+  button {
+    flex: 1; padding: 14px 0; font-size: 17px; font-weight: 600;
+    border: none; border-radius: 12px; background: #fac542; color: #111318; cursor: pointer;
+  }
+  button.sub-btn { background: #2a2e3a; color: #f2f2f2; }
+  button:active { opacity: .75; }
+  textarea {
+    width: 100%; min-height: 96px; resize: vertical; padding: 12px;
+    font-size: 16px; border: none; border-radius: 12px;
+    background: #111318; color: #f2f2f2; font-family: inherit;
+  }
+  .status { font-size: 14px; line-height: 1.9; }
+  .status b { color: #fac542; font-weight: 600; }
+  .note { color: #9aa0aa; font-size: 12px; margin-top: 10px; line-height: 1.6; }
+</style>
+</head>
+<body>
+  <h1>PWAサンプル</h1>
+  <div class="sub">ホーム画面に追加して使う、端末内保存の試作アプリ</div>
+
+  <div class="card">
+    <h2>カウンター（端末内に保存）</h2>
+    <div class="count" id="count">0</div>
+    <div class="row">
+      <button class="sub-btn" id="minus">−1</button>
+      <button id="plus">＋1</button>
+      <button class="sub-btn" id="reset">リセット</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>メモ（自動保存）</h2>
+    <textarea id="memo" placeholder="ここに書くと、この端末の中に保存されます"></textarea>
+    <div class="note" id="savedAt"></div>
+  </div>
+
+  <div class="card">
+    <h2>状態</h2>
+    <div class="status">
+      起動方法：<b id="mode">-</b><br>
+      通信：<b id="online">-</b><br>
+      起動回数：<b id="visits">-</b> 回
+    </div>
+    <div class="note">アプリを閉じて開き直しても、カウンターとメモが残っていれば端末内保存が効いています。</div>
+  </div>
+
+<script>
+  const $ = id => document.getElementById(id);
+  const KEY = 'pwa-sample-v1';
+  let state = { count: 0, memo: '', visits: 0, savedAt: null };
+  try { state = Object.assign(state, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+  state.visits += 1;
+
+  function save() {
+    state.savedAt = new Date().toISOString();
+    localStorage.setItem(KEY, JSON.stringify(state));
+    render();
+  }
+  function render() {
+    $('count').textContent = state.count;
+    if ($('memo').value !== state.memo) $('memo').value = state.memo;
+    $('visits').textContent = state.visits;
+    $('savedAt').textContent = state.savedAt
+      ? '最終保存：' + new Date(state.savedAt).toLocaleString('ja-JP') : '';
+    const standalone = window.navigator.standalone === true ||
+      window.matchMedia('(display-mode: standalone)').matches;
+    $('mode').textContent = standalone ? 'ホーム画面から起動（アプリ表示）' : 'ブラウザ表示';
+    $('online').textContent = navigator.onLine ? 'オンライン' : 'オフライン';
+  }
+  $('plus').addEventListener('click', () => { state.count += 1; save(); });
+  $('minus').addEventListener('click', () => { state.count -= 1; save(); });
+  $('reset').addEventListener('click', () => { state.count = 0; save(); });
+  $('memo').addEventListener('input', e => { state.memo = e.target.value; save(); });
+  window.addEventListener('online', render);
+  window.addEventListener('offline', render);
+  save();
+
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  }
+</script>
+</body>
+</html>
